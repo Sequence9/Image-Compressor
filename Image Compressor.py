@@ -51,13 +51,20 @@ class ImageCompressor(tk.Tk):
                 ("All Files", "*.*"),
             ],
         )
-        if file_path:
+        if not file_path:
+            return
+
+        try:
             with Image.open(file_path) as image:
                 image.load()
-                self.input_image = image.copy()
+                selected_image = image.copy()
+        except OSError as error:
+            messagebox.showerror("Could not open image", str(error))
+            return
 
-            self.compressed_image = None
-            self.update_preview()
+        self.input_image = selected_image
+        self.compressed_image = None
+        self.update_preview()
 
     def compress_image(self):
         if self.input_image is None:
